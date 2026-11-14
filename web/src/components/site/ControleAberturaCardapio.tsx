@@ -47,15 +47,17 @@ export function ControleAberturaCardapio() {
 
   if (!dados) return erro ? <p role="alert" className="mb-6 text-sm text-coral-600">{erro}</p> : null;
   const atual = modoDe(dados);
+  // Sem nenhum horário cadastrado, "Pelo horário" deixaria o cardápio fechado o tempo todo.
+  const temHorario = Object.values(dados.turnos).some((turnos) => turnos.length > 0);
 
   return <section className="of-panel mb-6 p-5 sm:p-6" aria-label="Abertura do cardápio">
     <h2 className="font-display text-lg font-semibold text-ink-900">Abertura do cardápio</h2>
     <p className="mt-1 text-sm text-ink-500">Escolha se o cardápio recebe pedidos agora. O horário semanal fica em Configurações.</p>
     <div role="radiogroup" className="mt-4 grid gap-2 sm:grid-cols-3">
-      {OPCOES.map(({ id, titulo, descricao, icone: Icone }) => <button key={id} type="button" role="radio" aria-checked={atual === id} disabled={salvando} onClick={() => void escolher(id)}
+      {OPCOES.map(({ id, titulo, descricao, icone: Icone }) => <button key={id} type="button" role="radio" aria-checked={atual === id} disabled={salvando || (id === "automatico" && !temHorario && atual !== id)} onClick={() => void escolher(id)}
         className={`flex min-h-11 flex-col items-start gap-1 rounded-2xl border p-3 text-left transition disabled:opacity-60 ${atual === id ? "border-coral-500 bg-coral-050" : "border-cream-200 bg-white hover:border-coral-400"}`}>
         <span className={`flex items-center gap-2 text-sm font-semibold ${atual === id ? "text-coral-600" : "text-ink-800"}`}><Icone size={16} /> {titulo}</span>
-        <span className="text-xs text-ink-500">{descricao}</span>
+        <span className="text-xs text-ink-500">{id === "automatico" && !temHorario ? "Cadastre os horários em Configurações para usar." : descricao}</span>
       </button>)}
     </div>
     {erro && <p role="alert" className="mt-3 text-sm text-coral-600">{erro}</p>}
