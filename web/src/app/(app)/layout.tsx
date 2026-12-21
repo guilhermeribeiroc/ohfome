@@ -10,6 +10,7 @@ import { modulosPermitidos } from "@/lib/tenant-types";
 import { OnboardingFlow } from "@/components/onboarding/OnboardingFlow";
 import { ImpressaoQzTray } from "@/components/cozinha/ImpressaoQzTray";
 import { PwaRegistro } from "@/components/pwa/PwaRegistro";
+import { AvisoCobranca } from "@/components/cobranca/AvisoCobranca";
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   const { carregando, estabelecimento, usuarioAtual } = useTenant();
@@ -57,6 +58,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
             Ambiente de demonstração — pagamentos Mercado Pago em teste.
           </div>
         )}
+        {usuarioAtual?.role === "admin" && <AvisoCobranca />}
         {children}
       </main>
       <MobileNav />
